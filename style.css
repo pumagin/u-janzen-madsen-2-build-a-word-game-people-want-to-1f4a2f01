@@ -1,0 +1,142 @@
+/* Vowel Burglar — a detective case-file look: dark board, warm paper,
+   gold for what matters. Everything is sized to read at a glance, even
+   when a screenshot is shrunk to a contact sheet. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #101623;
+  color: #f3ead3;
+  font-family: "Trebuchet MS", Verdana, Geneva, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 1080px; margin: 0 auto; padding: 0 24px 32px; }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0 12px; border-bottom: 2px solid #2b3550;
+}
+.brand { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #f2c14e; }
+.stats { display: flex; gap: 18px; align-items: center; }
+.stat { font-size: 13px; letter-spacing: 1px; color: #9aa7c2; }
+.stat b { color: #f3ead3; font-size: 17px; margin-left: 4px; }
+.low-time b { color: #ff5d5d; }
+.mute {
+  background: none; border: 1px solid #4a5878; color: #c9d2e4;
+  border-radius: 6px; padding: 5px 10px; font-size: 11px; letter-spacing: 1px;
+  cursor: pointer;
+}
+.mute:hover { border-color: #f2c14e; color: #f2c14e; }
+
+/* ---- screens ---- */
+.screen { padding: 20px 8px 0; text-align: center; }
+.kicker { font-size: 13px; letter-spacing: 4px; color: #f2c14e; font-weight: 700; }
+h1 { font-size: 54px; line-height: 1.0; letter-spacing: 2px; margin: 8px 0 10px; }
+.tagline { font-size: 18px; line-height: 1.45; color: #c9d2e4; margin-bottom: 16px; }
+
+/* ---- how to play ---- */
+.howto {
+  background: #f3ead3; color: #232a3d; border-radius: 12px;
+  padding: 16px 24px; text-align: left; margin: 0 auto 18px; max-width: 860px;
+  box-shadow: 0 6px 0 #8a6d2f;
+}
+.howto h2 { font-size: 15px; letter-spacing: 3px; margin-bottom: 8px; }
+.howto ol { padding-left: 22px; }
+.howto li { font-size: 15px; line-height: 1.45; margin-bottom: 6px; }
+.twist { font-size: 15px; line-height: 1.45; margin-top: 10px; background: #ffe9a8; padding: 8px 12px; border-radius: 8px; }
+.controls { font-size: 12.5px; letter-spacing: 0.5px; color: #5a6478; margin-top: 10px; line-height: 1.45; }
+
+.big-button {
+  background: #f2c14e; color: #232a3d; border: none; border-radius: 10px;
+  font-size: 20px; font-weight: 800; letter-spacing: 2px;
+  padding: 15px 42px; cursor: pointer; box-shadow: 0 5px 0 #8a6d2f;
+}
+.big-button:hover { background: #ffd76a; }
+.big-button:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a6d2f; }
+.big-button.small { font-size: 16px; padding: 11px 26px; }
+.best { margin-top: 16px; font-size: 13px; letter-spacing: 2px; color: #9aa7c2; }
+
+/* ---- play screen ---- */
+.case-head {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 860px; margin: 0 auto 18px; font-size: 14px; letter-spacing: 2px;
+}
+.case-tag { color: #f2c14e; font-weight: 800; }
+.category { color: #c9d2e4; }
+.alarm { color: #c9d2e4; }
+.strike-dot {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  background: #2b3550; border: 2px solid #ff5d5d; margin-left: 6px; vertical-align: middle;
+}
+.strike-dot.spent { background: #ff5d5d; }
+
+.word-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 6px; }
+.slot {
+  width: 62px; height: 76px; border-radius: 10px;
+  font-size: 34px; font-weight: 800; color: #f3ead3;
+  background: #1c2436; border: 2px solid #3a4763;
+  display: flex; align-items: center; justify-content: center;
+  font-family: inherit; cursor: default;
+}
+.slot.consonant { background: #2b3550; border-color: #4a5878; }
+.slot.vowel-slot {
+  background: #f3ead3; color: #232a3d; border: 2px dashed #8a6d2f; cursor: pointer;
+}
+.slot.vowel-slot:hover { border-color: #f2c14e; }
+.slot.selected { outline: 4px solid #f2c14e; outline-offset: 2px; }
+.slot.filled { background: #2e7d4f; border: 2px solid #2e7d4f; color: #fff; }
+.slot.hinted { background: #2f6fb2; border: 2px solid #2f6fb2; color: #fff; }
+.slot.wrong {
+  background: #c0392b; border: 2px solid #c0392b; color: #fff;
+  animation: shake 0.45s ease-in-out;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.escaped-note { color: #ff8a8a; font-size: 17px; font-weight: 700; margin-top: 10px; }
+.message { font-size: 17px; min-height: 26px; margin: 10px 0 4px; color: #c9d2e4; }
+.message.good { color: #7be495; }
+.message.bad { color: #ff8a8a; }
+
+.rack-label { font-size: 12px; letter-spacing: 2px; color: #9aa7c2; margin: 14px 0 10px; }
+.rack { display: flex; justify-content: center; gap: 12px; }
+.rack-tile {
+  width: 74px; height: 74px; border-radius: 12px;
+  background: #f2c14e; color: #232a3d; border: none;
+  font-size: 32px; font-weight: 800; font-family: inherit;
+  cursor: pointer; position: relative; box-shadow: 0 4px 0 #8a6d2f;
+}
+.rack-tile:hover:not(:disabled) { background: #ffd76a; }
+.rack-tile:disabled { background: #3a4763; color: #6b7894; box-shadow: none; cursor: default; }
+.rack-tile .count {
+  position: absolute; top: 4px; right: 6px; font-size: 12px; font-weight: 700;
+}
+.play-actions { display: flex; justify-content: center; gap: 16px; margin-top: 20px; align-items: center; }
+.hint-button {
+  background: none; border: 2px solid #2f6fb2; color: #7fb3ea; border-radius: 10px;
+  font-size: 14px; font-weight: 700; letter-spacing: 1px; padding: 11px 20px; cursor: pointer;
+}
+.hint-button:hover { background: #2f6fb2; color: #fff; }
+.clean-note { margin-top: 18px; font-size: 13px; color: #9aa7c2; letter-spacing: 0.5px; }
+
+/* ---- solved / over ---- */
+.solved-word { font-size: 72px; letter-spacing: 6px; color: #7be495; }
+.solved-sub { font-size: 16px; color: #c9d2e4; margin-bottom: 20px; }
+.points-box {
+  background: #1c2436; border: 2px solid #2b3550; border-radius: 12px;
+  max-width: 520px; margin: 0 auto 24px; padding: 8px 22px; text-align: left;
+}
+.points-row {
+  display: flex; justify-content: space-between; padding: 10px 0;
+  border-bottom: 1px solid #2b3550; font-size: 16px; color: #c9d2e4;
+}
+.points-row:last-child { border-bottom: none; }
+.points-row b { color: #f3ead3; }
+.points-row.total { font-size: 19px; }
+.points-row.total b { color: #f2c14e; }
